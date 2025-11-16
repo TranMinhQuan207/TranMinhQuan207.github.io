@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hồ cá vui nhộn</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #244c68;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: white;
+      }
+
+      h1 {
+        margin-top: 15px;
+      }
+
+      #content {
+        position: relative;
+        width: 960px;
+        height: 520px;
+        margin: 20px auto;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+
+        background-image: url("./Screenshot\ 2025-11-14\ 203600.png");
+        background-size: cover;
+        background-position: center;
+      }
+
+      #content img {
+        display: block;
+        user-select: none;
+      }
+
+      #shark img {
+        width: 170px;
+      }
+
+      #turtle img {
+        width: 130px;
+      }
+
+      .diver img {
+        width: 120px;
+      }
+
+      #faintSchool img {
+        width: 150px;
+      }
+      #goldFishSchool img {
+        width: 100px;
+      }
+
+      #shark {
+        position: absolute;
+        top: 220px;
+        left: 0px;
+        transition: transform 0.25s;
+      }
+
+      #turtle {
+        position: absolute;
+        top: 350px;
+        left: 50px;
+        transition: transform 0.25s;
+      }
+
+      .diver {
+        position: absolute;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+      }
+
+      #diver1 {
+        left: 80px;
+        top: 110px;
+        animation: diver1 8s infinite;
+      }
+      #diver2 {
+        left: 260px;
+        top: 130px;
+        animation: diver2 9s infinite 1s;
+      }
+      #diver3 {
+        left: 440px;
+        top: 150px;
+        animation: diver3 7s infinite 0.5s;
+      }
+
+      @keyframes diver1 {
+        0% {
+          top: 110px;
+        }
+        50% {
+          top: 260px;
+        }
+        100% {
+          top: 110px;
+        }
+      }
+
+      @keyframes diver2 {
+        0% {
+          top: 130px;
+        }
+        50% {
+          top: 280px;
+        }
+        100% {
+          top: 130px;
+        }
+      }
+
+      @keyframes diver3 {
+        0% {
+          top: 150px;
+        }
+        50% {
+          top: 300px;
+        }
+        100% {
+          top: 150px;
+        }
+      }
+
+      #faintSchool {
+        position: absolute;
+        top: 60px;
+        left: 960px;
+        opacity: 0.5;
+        animation: faint 28s linear infinite;
+      }
+
+      @keyframes faint {
+        0% {
+          left: 960px;
+        }
+        100% {
+          left: -600px;
+        }
+      }
+
+      #goldFishSchool {
+        position: absolute;
+        bottom: 40px;
+        left: 0px;
+        animation: gold 19s linear infinite;
+      }
+
+      @keyframes gold {
+        0% {
+          left: 0px;
+        }
+        100% {
+          left: 960px;
+        }
+      }
+
+      .bubble {
+        position: absolute;
+        bottom: -40px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        animation: bubble 6s linear infinite;
+      }
+
+      @keyframes bubble {
+        0% {
+          transform: translateY(0) scale(0.5);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-600px) scale(1.2);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>🐠 Hồ cá vui nhộn 🐟</h1>
+
+    <div id="content">
+      <div id="shark"><img src="./shark.png" /></div>
+      <div id="turtle"><img src="./turtle.png" /></div>
+
+      <div id="diver1" class="diver"><img src="./diver1.png" /></div>
+      <div id="diver2" class="diver"><img src="./diver2.png" /></div>
+      <div id="diver3" class="diver"><img src="./diver3.png" /></div>
+
+      <div id="faintSchool"><img src="./faintSchool.png" /></div>
+      <div id="goldFishSchool"><img src="./goldFishSchool.png" /></div>
+    </div>
+
+    <script>
+      const shark = document.getElementById("shark");
+      const turtle = document.getElementById("turtle");
+      const tank = document.getElementById("content");
+
+      let sharkSpeed = 2.2;
+      let turtleSpeed = 1.2;
+
+      let sharkDir = 1;
+      let turtleDir = 1;
+
+      function moveAnimals() {
+        let tankWidth = tank.clientWidth;
+
+        let sx = shark.offsetLeft + sharkSpeed * sharkDir;
+
+        if (sx + shark.clientWidth >= tankWidth) {
+          sharkDir = -1;
+          shark.style.transform = "scaleX(-1)";
+        }
+        if (sx <= 0) {
+          sharkDir = 1;
+          shark.style.transform = "scaleX(1)";
+        }
+
+        shark.style.left = sx + "px";
+
+        let tx = turtle.offsetLeft + turtleSpeed * turtleDir;
+
+        if (tx + turtle.clientWidth >= tankWidth) {
+          turtleDir = -1;
+          turtle.style.transform = "scaleX(-1)";
+        }
+        if (tx <= 0) {
+          turtleDir = 1;
+          turtle.style.transform = "scaleX(1)";
+        }
+
+        turtle.style.left = tx + "px";
+
+        requestAnimationFrame(moveAnimals);
+      }
+      moveAnimals();
+
+      setInterval(() => {
+        let b = document.createElement("div");
+        b.classList.add("bubble");
+
+        let size = 10 + Math.random() * 25;
+        b.style.width = b.style.height = size + "px";
+        b.style.left = Math.random() * 900 + "px";
+
+        document.getElementById("content").appendChild(b);
+        setTimeout(() => b.remove(), 6000);
+      }, 800);
+    </script>
+  </body>
+</html>

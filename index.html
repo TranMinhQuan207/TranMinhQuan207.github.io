@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Web Projects - Trần Minh Quân</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      body {
+        background: #0f172a;
+        color: #e5e7eb;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.9);
+        border-radius: 16px;
+        padding: 32px 28px 28px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 6px;
+        color: #f9fafb;
+        text-align: center;
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 0.95rem;
+        color: #9ca3af;
+        margin-bottom: 24px;
+      }
+
+      .info {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #9ca3af;
+        margin-bottom: 26px;
+      }
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 16px;
+      }
+
+      .project-card {
+        display: block;
+        padding: 16px 18px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+        border-color: #22c55e;
+        background: rgba(15, 23, 42, 0.98);
+      }
+
+      .project-title {
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 1rem;
+        color: #f9fafb;
+      }
+
+      .project-desc {
+        font-size: 0.9rem;
+        color: #d1d5db;
+        margin-bottom: 10px;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.18);
+        color: #bbf7d0;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+      }
+
+      .footer {
+        margin-top: 20px;
+        font-size: 0.8rem;
+        text-align: center;
+        color: #6b7280;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 22px 16px 18px;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>My Web Projects</h1>
+      <p class="subtitle">Các bài thực hành Web của Trần Minh Quân</p>
+      <p class="info">📍 HCMUE – Công nghệ thông tin</p>
+
+      <div class="projects">
+        <a href="./myCV.html" class="project-card">
+          <div class="project-title">Curriculum Vitae (CV)</div>
+          <div class="project-desc">
+            Trang CV cá nhân giới thiệu thông tin, kỹ năng, kinh nghiệm và mục
+            tiêu nghề nghiệp.
+          </div>
+          <span class="tag">HTML / CSS</span>
+        </a>
+
+        <a href="./Hocavuinhon.html" class="project-card">
+          <div class="project-title">Hồ cá vui nhộn</div>
+          <div class="project-desc">
+            Mô phỏng hồ cá với cá mập, rùa, thợ lặn, đàn cá và bong bóng chuyển
+            động sinh động.
+          </div>
+          <span class="tag">HTML / CSS / JavaScript</span>
+        </a>
+      </div>
+
+      <div class="footer">
+        © 2025 – Made by Trần Minh Quân • Host trên GitHub Pages
+      </div>
+    </div>
+  </body>
+</html>
